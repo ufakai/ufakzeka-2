@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+*.env
+# Model, data and archive files never go into git.
+*.gguf
+*.safetensors
+*.pt
+*.bin
+*.imatrix
+*.parquet
+*.jsonl
+*.jsonl.gz
+*.tar.gz

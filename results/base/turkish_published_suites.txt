@@ -1,0 +1,120 @@
+Anchor check: qwen_base against the published Qwen3.5-2B-Base row (points; gap = ours - published)
+task                          setting:metric     n   ours  published     gap            
+----------------------------------------------------------------------------------------
+arc                 arc/text/5-shot:acc_norm  1167  38.39      41.64   -3.25  <- matched
+arc                arc/text/5-shot:acc_bytes  1167  38.39      41.64   -3.25            
+arc                      arc/text/5-shot:acc  1167  33.68      41.64   -7.96            
+arc                arc/text/0-shot:acc_bytes  1172  32.76      41.64   -8.88            
+arc                 arc/text/0-shot:acc_norm  1172  32.68      41.64   -8.96            
+arc                      arc/text/0-shot:acc  1172  29.27      41.64  -12.37            
+arc                    arc/letter/0-shot:acc  1172  65.10      41.64  +23.46            
+arc               arc/letter/0-shot:acc_norm  1172  65.10      41.64  +23.46            
+arc              arc/letter/0-shot:acc_bytes  1172  65.10      41.64  +23.46            
+arc                    arc/letter/5-shot:acc  1167  66.58      41.64  +24.94            
+arc               arc/letter/5-shot:acc_norm  1167  66.58      41.64  +24.94            
+arc              arc/letter/5-shot:acc_bytes  1167  66.58      41.64  +24.94            
+gsm8k                gsm8k/5-shot:acc_strict  1319  31.01      30.25   +0.76  <- matched
+gsm8k                       gsm8k/5-shot:acc  1319  31.39      30.25   +1.14            
+gsm8k                gsm8k/8-shot:acc_strict  1319  31.54      30.25   +1.29            
+gsm8k                       gsm8k/8-shot:acc  1319  31.92      30.25   +1.67            
+hellaswag          hellaswag/text/0-shot:acc  1554  39.51      40.37   -0.86  <- matched
+hellaswag          hellaswag/text/5-shot:acc  1549  37.83      40.37   -2.54            
+hellaswag    hellaswag/text/5-shot:acc_bytes  1549  43.45      40.37   +3.08            
+hellaswag    hellaswag/text/0-shot:acc_bytes  1554  43.95      40.37   +3.58            
+hellaswag     hellaswag/text/5-shot:acc_norm  1549  44.29      40.37   +3.92            
+hellaswag     hellaswag/text/0-shot:acc_norm  1554  44.53      40.37   +4.16            
+hellaswag        hellaswag/letter/0-shot:acc  1554  52.64      40.37  +12.27            
+hellaswag   hellaswag/letter/0-shot:acc_norm  1554  52.64      40.37  +12.27            
+hellaswag  hellaswag/letter/0-shot:acc_bytes  1554  52.64      40.37  +12.27            
+hellaswag        hellaswag/letter/5-shot:acc  1549  57.52      40.37  +17.15            
+hellaswag   hellaswag/letter/5-shot:acc_norm  1549  57.52      40.37  +17.15            
+hellaswag  hellaswag/letter/5-shot:acc_bytes  1549  57.52      40.37  +17.15            
+piqa               piqa/text/0-shot:acc_norm  1838  59.90      59.96   -0.06  <- matched
+piqa               piqa/text/5-shot:acc_norm  1838  60.61      59.96   +0.65            
+piqa                    piqa/text/0-shot:acc  1838  60.66      59.96   +0.70            
+piqa              piqa/text/5-shot:acc_bytes  1838  60.72      59.96   +0.76            
+piqa              piqa/text/0-shot:acc_bytes  1838  59.19      59.96   -0.77            
+piqa                    piqa/text/5-shot:acc  1838  60.99      59.96   +1.03            
+piqa                  piqa/letter/0-shot:acc  1838  61.48      59.96   +1.52            
+piqa             piqa/letter/0-shot:acc_norm  1838  61.48      59.96   +1.52            
+piqa            piqa/letter/0-shot:acc_bytes  1838  61.48      59.96   +1.52            
+piqa                  piqa/letter/5-shot:acc  1838  64.69      59.96   +4.73            
+piqa             piqa/letter/5-shot:acc_norm  1838  64.69      59.96   +4.73            
+piqa            piqa/letter/5-shot:acc_bytes  1838  64.69      59.96   +4.73            
+
+Main table: each task in its matched setting (accuracy in %, ± = 95% Wilson half-width)
+model                              arc      gsm8k  hellaswag       piqa    avg
+------------------------------------------------------------------------------
+control                      46.10±2.9  27.75±2.4  72.39±2.2  71.44±2.1  54.42
+gold                         46.87±2.9  42.38±2.7  71.69±2.2  71.33±2.1  58.07
+qwen_base                    38.39±2.8  31.01±2.5  39.51±2.4  59.90±2.2  42.20
+Qwen3.5-2B-Base (published)      41.64      30.25      40.37      59.96  43.05
+settings: arc = arc/text/5-shot:acc_norm; gsm8k = gsm8k/5-shot:acc_strict; hellaswag = hellaswag/text/0-shot:acc; piqa = piqa/text/0-shot:acc_norm
+published 4-task AVG: Qwen3.5-2B-Base 43.06
+
+All settings (accuracy in %)
+setting:metric                         n  control   gold  qwen_base
+-------------------------------------------------------------------
+arc/text/0-shot:acc                 1172    38.40  40.10      29.27
+arc/text/0-shot:acc_norm            1172    41.89  42.75      32.68
+arc/text/0-shot:acc_bytes           1172    41.72  43.34      32.76
+arc/letter/0-shot:acc               1172    57.34  63.14      65.10
+arc/letter/0-shot:acc_norm          1172    57.34  63.14      65.10
+arc/letter/0-shot:acc_bytes         1172    57.34  63.14      65.10
+hellaswag/text/0-shot:acc           1554    72.39  71.69      39.51
+hellaswag/text/0-shot:acc_norm      1554    76.64  76.77      44.53
+hellaswag/text/0-shot:acc_bytes     1554    76.45  76.25      43.95
+hellaswag/letter/0-shot:acc         1554    36.55  44.98      52.64
+hellaswag/letter/0-shot:acc_norm    1554    36.55  44.98      52.64
+hellaswag/letter/0-shot:acc_bytes   1554    36.55  44.98      52.64
+piqa/text/0-shot:acc                1838    70.29  70.24      60.66
+piqa/text/0-shot:acc_norm           1838    71.44  71.33      59.90
+piqa/text/0-shot:acc_bytes          1838    70.18  70.02      59.19
+piqa/letter/0-shot:acc              1838    59.09  61.37      61.48
+piqa/letter/0-shot:acc_norm         1838    59.09  61.37      61.48
+piqa/letter/0-shot:acc_bytes        1838    59.09  61.37      61.48
+gmmlu/0-shot:acc                   14042    40.78  41.28      45.44
+gmmlu/0-shot:acc_norm              14042    40.78  41.28      45.44
+gmmlu/0-shot:acc_bytes             14042    40.78  41.28      45.44
+belebele/0-shot:acc                  900    48.67  54.89      62.44
+belebele/0-shot:acc_norm             900    48.67  54.89      62.44
+belebele/0-shot:acc_bytes            900    48.67  54.89      62.44
+xcopa/0-shot:acc                     600    67.17  69.00      58.50
+xcopa/0-shot:acc_norm                600    66.17  66.17      56.33
+xcopa/0-shot:acc_bytes               600    65.83  66.67      55.50
+arc/text/5-shot:acc                 1167    41.82  41.82      33.68
+arc/text/5-shot:acc_norm            1167    46.10  46.87      38.39
+arc/text/5-shot:acc_bytes           1167    45.50  45.07      38.39
+arc/letter/5-shot:acc               1167    64.95  66.07      66.58
+arc/letter/5-shot:acc_norm          1167    64.95  66.07      66.58
+arc/letter/5-shot:acc_bytes         1167    64.95  66.07      66.58
+hellaswag/text/5-shot:acc           1549    73.53  72.56      37.83
+hellaswag/text/5-shot:acc_norm      1549    76.63  77.08      44.29
+hellaswag/text/5-shot:acc_bytes     1549    76.50  76.50      43.45
+hellaswag/letter/5-shot:acc         1549    45.51  44.42      57.52
+hellaswag/letter/5-shot:acc_norm    1549    45.51  44.42      57.52
+hellaswag/letter/5-shot:acc_bytes   1549    45.51  44.42      57.52
+piqa/text/5-shot:acc                1838    70.73  70.46      60.99
+piqa/text/5-shot:acc_norm           1838    71.76  71.71      60.61
+piqa/text/5-shot:acc_bytes          1838    71.44  72.20      60.72
+piqa/letter/5-shot:acc              1838    68.28  68.50      64.69
+piqa/letter/5-shot:acc_norm         1838    68.28  68.50      64.69
+piqa/letter/5-shot:acc_bytes        1838    68.28  68.50      64.69
+gsm8k/5-shot:acc                    1319    28.43  43.14      31.39
+gsm8k/5-shot:acc_strict             1319    27.75  42.38      31.01
+gsm8k/8-shot:acc                    1319    28.35  43.90      31.92
+gsm8k/8-shot:acc_strict             1319    28.05  43.37      31.54
+
+gold_vs_control        arc        delta +0.77  only_a   54  only_b   45  n  1167  McNemar p 0.4215
+gold_vs_control        gsm8k      delta +14.63  only_a  276  only_b   83  n  1319  McNemar p 0.0000
+gold_vs_control        hellaswag  delta -0.71  only_a   42  only_b   53  n  1554  McNemar p 0.3049
+gold_vs_control        piqa       delta -0.11  only_a   45  only_b   47  n  1838  McNemar p 0.9170
+gold_vs_qwen_base      arc        delta +8.48  only_a  196  only_b   97  n  1167  McNemar p 0.0000
+gold_vs_qwen_base      gsm8k      delta +11.37  only_a  262  only_b  112  n  1319  McNemar p 0.0000
+gold_vs_qwen_base      hellaswag  delta +32.18  only_a  544  only_b   44  n  1554  McNemar p 0.0000
+gold_vs_qwen_base      piqa       delta +11.43  only_a  308  only_b   98  n  1838  McNemar p 0.0000
+control_vs_qwen_base   arc        delta +7.71  only_a  188  only_b   98  n  1167  McNemar p 0.0000
+control_vs_qwen_base   gsm8k      delta -3.26  only_a  152  only_b  195  n  1319  McNemar p 0.0240
+control_vs_qwen_base   hellaswag  delta +32.88  only_a  563  only_b   52  n  1554  McNemar p 0.0000
+control_vs_qwen_base   piqa       delta +11.53  only_a  314  only_b  102  n  1838  McNemar p 0.0000
+acc_norm = sum log-prob / answer characters (the harness's acc_norm); acc_bytes = per UTF-8 byte; contexts cut from the left at 2048 tokens; main tasks from the BILGEM-AI repos, text = option text scored, letter = option letter scored; GSM8K acc = last number, acc_strict = '#### n'

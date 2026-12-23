@@ -1,0 +1,321 @@
+{
+ "version": "gold_pack_v1",
+ "about": "Gold cooldown pack. seq, batch_tokens, steps and total_tokens are read at build time from the control run's newest checkpoint (control.prefix, state.json args): total_tokens = the tokens the branch reads x (1 + margin), since each shard drops its last partial window. The values below are only the fallback for a dry run without the object store. Sources run in the order listed; tr_clean is built last and takes every shortfall.",
+ "out_prefix": "ufakzeka-2/step5/gold_pack_v1/",
+ "total_tokens": 5030000000.0,
+ "seq": 4096,
+ "batch_tokens": 1048576,
+ "steps": 4768,
+ "seed": "gold_pack_v1",
+ "shortfall_to": "tr_clean",
+ "pack35": "ufakzeka-2/step3/pack/",
+ "tiercut": "ufakzeka-2/stage1/s2-tiercut/tiercut.json",
+ "tokenizer": "ufakzeka-2/step2/tokenizer/b/tokenizer.json",
+ "eval_jsonl": [
+  "ufakzeka-2/step2/tokenizer/eval/tr.jsonl",
+  "ufakzeka-2/step2/tokenizer/eval/en.jsonl",
+  "ufakzeka-2/step2/tokenizer/eval/math.jsonl",
+  "ufakzeka-2/step2/tokenizer/eval/code.jsonl"
+ ],
+ "gsm8k_test": [
+  {
+   "repo": "openai/gsm8k",
+   "file": "main/test-00000-of-00001.parquet",
+   "lang": "en"
+  },
+  {
+   "repo": "mukayese/gsm8k-tr",
+   "file": null,
+   "lang": "tr"
+  },
+  {
+   "repo": "malhajar/gsm8k-tr",
+   "file": "main/test-1318.jsonl",
+   "lang": "tr"
+  },
+  {
+   "repo": "ytu-ce-cosmos/gsm8k_tr",
+   "file": null,
+   "lang": "tr",
+   "optional": true
+  }
+ ],
+ "slots": [
+  {
+   "name": "tr_clean",
+   "share": 0.45,
+   "sources": [
+    {
+     "name": "tr_hplt_unseen",
+     "kind": "pack35_docs",
+     "domain": "tr",
+     "pack_source": "tr_hplt",
+     "tier": "T1",
+     "seen": "unseen"
+    },
+    {
+     "name": "tr_fw2_unseen",
+     "kind": "pack35_docs",
+     "domain": "tr",
+     "pack_source": "tr_fw2",
+     "tier": "T1",
+     "seen": "unseen"
+    },
+    {
+     "name": "tr_fw2_unpacked",
+     "kind": "stage1_rows",
+     "domain": "tr",
+     "stage1_sources": [
+      "fw2_tur"
+     ],
+     "tier": "T1",
+     "exclude_pack35_files": true,
+     "filter": "full"
+    },
+    {
+     "name": "tr_pdf_edu",
+     "kind": "stage1_rows",
+     "domain": "tr",
+     "stage1_sources": [
+      "finepdfs_edu_tur",
+      "akademikderlem"
+     ],
+     "tier": "T1",
+     "filter": "mojibake"
+    },
+    {
+     "name": "tr_hplt_unpacked",
+     "kind": "stage1_rows",
+     "domain": "tr",
+     "stage1_sources": [
+      "hplt3_tur"
+     ],
+     "tier": "T1",
+     "exclude_pack35_files": true,
+     "filter": "keep35",
+     "keep_source": "tr_hplt"
+    },
+    {
+     "name": "tr_fw2_seen",
+     "kind": "pack35_docs",
+     "domain": "tr",
+     "pack_source": "tr_fw2",
+     "tier": "T1",
+     "seen": "seen"
+    }
+   ]
+  },
+  {
+   "name": "tr_edu_qa",
+   "share": 0.08,
+   "sources": [
+    {
+     "name": "tr_t1s",
+     "kind": "stage1_rows",
+     "domain": "tr",
+     "stage1_sources": [
+      "bilge",
+      "cosmos",
+      "cturan",
+      "fw2_hq_qa"
+     ],
+     "tier": "T1s",
+     "band": [
+      0.5,
+      1.0
+     ],
+     "filter": "mojibake"
+    }
+   ]
+  },
+  {
+   "name": "maths",
+   "share": 0.2,
+   "sources": [
+    {
+     "name": "tr_worked_maths",
+     "kind": "gen_maths",
+     "domain": "math",
+     "repeat": 3,
+     "fresh": "maths_tr_v1",
+     "prefixes": [
+      "ufakzeka-2/step5/gen/maths_tr_v1/",
+      "ufakzeka-2/step5/gen/maths_adapt_v1/"
+     ],
+     "near_dup_jaccard": null,
+     "plan_unique_tokens": 100000000.0,
+     "tokens_per_row_est": 170
+    },
+    {
+     "name": "math_en_worked",
+     "kind": "hub_maths",
+     "domain": "math",
+     "max_tokens": 350000000.0,
+     "gsm8k": true,
+     "max_solution_tokens": 1024,
+     "est_available_tokens": 350000000.0,
+     "allowed_licences": [
+      "cc-by-4.0",
+      "cc0-1.0",
+      "cc0",
+      "odc-by",
+      "mit",
+      "apache-2.0",
+      "pddl",
+      "unlicense"
+     ],
+     "sets": [
+      {
+       "id": "omr",
+       "repo": "nvidia/OpenMathReasoning",
+       "path": "data",
+       "problem": "problem",
+       "solution": "generated_solution",
+       "assemble": "problem_solution",
+       "where": {
+        "inference_mode": [
+         "cot"
+        ]
+       },
+       "licence_column": null,
+       "card_licence": "cc-by-4.0",
+       "file_order_hint": "cot"
+      },
+      {
+       "id": "nemotron_math_v4",
+       "repo": "nvidia/Nemotron-SFT-Math-v4",
+       "path": "data",
+       "problem": "problem",
+       "solution": "messages",
+       "assemble": "problem_solution_messages",
+       "licence_column": "license",
+       "file_contains": "train-"
+      }
+     ]
+    },
+    {
+     "name": "math_finemath_unseen",
+     "kind": "pack35_docs",
+     "domain": "math",
+     "pack_source": "math_finemath",
+     "tier": null,
+     "seen": "unseen",
+     "gsm8k": true
+    },
+    {
+     "name": "math_finemath_new",
+     "kind": "hub_rows",
+     "domain": "math",
+     "text_column": "text",
+     "gsm8k": true,
+     "files": {
+      "from_pack35": "math_finemath",
+      "use": "unused",
+      "total_files": 64
+     }
+    }
+   ]
+  },
+  {
+   "name": "code",
+   "share": 0.09,
+   "sources": [
+    {
+     "name": "code_stack_top",
+     "kind": "hub_rows",
+     "domain": "code",
+     "text_column": "content",
+     "where": {
+      "source_meta.file_meta.license_type": [
+       "permissive"
+      ]
+     },
+     "files": {
+      "from_pack35": "code_stack",
+      "use": "used"
+     },
+     "top_by": {
+      "column": "quality_score"
+     }
+    }
+   ]
+  },
+  {
+   "name": "en_edu",
+   "share": 0.08,
+   "sources": [
+    {
+     "name": "en_fwedu_top",
+     "kind": "hub_rows",
+     "domain": "en",
+     "text_column": "text",
+     "files": {
+      "from_pack35": "en_fwedu",
+      "use": "unused",
+      "total_files": 14
+     },
+     "top_by": {
+      "column": "score",
+      "tokens_column": "token_count"
+     }
+    }
+   ]
+  },
+  {
+   "name": "instruction",
+   "share": 0.08,
+   "sources": [
+    {
+     "name": "instr_en",
+     "kind": "unmapped",
+     "domain": "en",
+     "note": "no English instruction text on the object store (tulu-3, EuroMultiSynth and the Nemotron sets were not downloaded)"
+    },
+    {
+     "name": "instr_tr_fw2hqqa",
+     "kind": "stage1_rows",
+     "domain": "tr",
+     "stage1_sources": [
+      "fw2_hq_qa"
+     ],
+     "tier": "T1s",
+     "band": [
+      0.0,
+      0.5
+     ],
+     "filter": "mojibake",
+     "max_tokens": 200000000.0,
+     "qa_check": {
+      "rows": 200,
+      "files": 4,
+      "min_share": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "name": "bilingual",
+   "share": 0.02,
+   "sources": [
+    {
+     "name": "bi_top",
+     "kind": "stage1_rows",
+     "domain": "bilingual",
+     "stage1_sources": [
+      "finetranslations_tr",
+      "dochplt_en_tr"
+     ],
+     "tier": "bilingual",
+     "top_by": {
+      "column": "score"
+     },
+     "filter": "none"
+    }
+   ]
+  }
+ ],
+ "control": {
+  "prefix": "ufakzeka-2/step3/cpt_lr4e5/",
+  "margin": 0.006
+ }
+}

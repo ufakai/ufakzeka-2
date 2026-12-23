@@ -1,0 +1,21 @@
+ufakzeka-2
+Copyright 2026 ufak AI
+
+This product includes software developed by ufak AI, licensed under the Apache License, Version 2.0 (LICENSE).
+
+It also includes third-party code, each part under its own licence:
+
+1. pipeline/ifeval_instructions.py, pipeline/ifeval_instructions_registry.py, pipeline/ifeval_instructions_util.py
+   and pipeline/ifeval_utils.py are the IFEval instruction checker as distributed in EleutherAI's
+   lm-evaluation-harness at commit 3f99f338284b4797f9d46768fc399065da887815, originally written by Google Research.
+   Copyright 2023 The Google Research Authors. Licensed under the Apache License, Version 2.0. We changed the files. They
+   carry an ifeval_ prefix, sit flat in pipeline/ and import each other by these names, and a dash in a
+   docstring was replaced by a hyphen.
+
+2. ufakzeka2/quant/ggml_sim.py and ufakzeka2/quant/type_map.py are PyTorch and Python ports of the reference weight
+   quantisers in ggml/src/ggml-quants.c and of the preset type map in src/llama-quant.cpp of llama.cpp at commit
+   467be7e230bcba3ba9464fd6b3e594b3c6ed1beb. Copyright (c) 2023-2026 The ggml authors. Licensed under the MIT
+   License, whose text is in ufakzeka2/quant/LICENSE.llama.cpp.
+
+The model weights are not in this repository. The base model, Qwen3.5-2B-Base by the Qwen team, is licensed under
+the Apache License, Version 2.0; the training datasets and their licences are listed in ATTRIBUTION.md.

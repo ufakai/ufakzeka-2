@@ -1,0 +1,155 @@
+# The held-out index of evaluation and benchmark sets, by hub id. hub_id, splits (`*` every split, else the held-out
+# splits; the other splits of that repository may be a training set's), hash_only (Y: indexed as salted n-gram hashes,
+# no text kept), where (`survey` for the evaluation sets listed when the training data was chosen, `turkish_tests` for the further Turkish test sets), label. Tab-separated; read by `heldout_index.py`.
+hub_id	splits	hash_only	where	label
+3nesdeniz/turkish-conversation-prompt-injection	*	Y	turkish_tests	Turkish prompt-injection benchmarks
+abrek/bilmecebench-lm-evaluation-harness	*	N	turkish_tests	Türkçe atasözleri / BilmeceBench / circumflex_tr
+abrek/circumflex_tr	*	N	turkish_tests	Türkçe atasözleri / BilmeceBench / circumflex_tr
+abrek/turkce-atasozleri-lm-evaluation-harness	*	N	turkish_tests	Türkçe atasözleri / BilmeceBench / circumflex_tr
+AdnanElAssadi/Google-Translated_Turkish_BBH_Dataset	*	N	turkish_tests	BBH-tr
+AdnanElAssadi/Google-Translated_Turkish_GPQA_Dataset	*	N	turkish_tests	GPQA-tr
+AdnanElAssadi/Google-Translated_Turkish_ifeVal_Dataset	*	N	turkish_tests	Turkish IFEval variants
+AhmetSemih/turkish-mmlu-laya	*	N	turkish_tests	TR-MMLU
+alibayram/turkish-mmlu-pro-preview	*	N	turkish_tests	Turkish MMLU Pro
+alibayram/turkish_mmlu	*	N	turkish_tests,survey	TR-MMLU
+alibayram/yapay_zeka_turkce_mmlu_model_cevaplari	*	N	turkish_tests	TR-MMLU
+alpsahin/tubitak-olimpiyat-dataset	*	N	turkish_tests	TÜBİTAK science olympiad tr
+AltaySec/turkish-llm-injection	*	Y	survey	AltaySec/turkish-llm-injection
+apple/mkqa	*	N	turkish_tests	MKQA tr
+ardauzunoglu/tr-wikihow-summ	*	N	turkish_tests	tr-wikihow-summ
+Atilla00/truthful_qa_tr	*	N	turkish_tests	TruthfulQA-tr
+ayganyavuz/gpqa-extended_TR	*	N	turkish_tests	GPQA-tr
+AYueksel/TurkishMMLU	*	N	turkish_tests,survey	TurkishMMLU
+barandinho/HumanEval-TR	*	N	turkish_tests	HumanEval-TR / HumanEvalPlus-TR
+berkbirkan/yapay_zeka_turkce_mmlu_model_cevaplari	*	N	turkish_tests	TR-MMLU
+bezir/IFEval_tr	*	N	turkish_tests,survey	bezir/IFEval_tr
+bezir/MMLU-pro-TR	*	N	turkish_tests	MMLU-Pro-TR
+boun-tabi/nli_tr	*	N	turkish_tests	NLI-TR (SNLI-tr, MNLI-tr)
+boun-tabilab/MultiNLI-TR	*	N	turkish_tests	NLI-TR (SNLI-tr, MNLI-tr)
+boun-tabilab/News-Cat	*	N	turkish_tests	News-Cat
+boun-tabilab/SNLI-TR	*	N	turkish_tests	NLI-TR (SNLI-tr, MNLI-tr)
+boun-tabilab/STSb-TR	*	N	turkish_tests	STSb-TR
+boun-tabilab/TQuad-2	*	N	turkish_tests	TQuAD / TQuAD-2
+boun-tabilab/Wmt16-TR	*	N	turkish_tests	WMT16/17/18 tr-en
+boun-tabilab/XQuAD-TR	*	N	turkish_tests	XQuAD tr
+cambridgeltl/xcopa	*	N	turkish_tests,survey	cambridgeltl/xcopa
+CohereLabs/aya_evaluation_suite	*	N	turkish_tests	Aya evaluation suite Turkish
+CohereLabs/Global-MMLU	*	N	turkish_tests,survey	CohereLabs/Global-MMLU
+CohereLabs/include-base-44	*	N	turkish_tests,survey	INCLUDE
+CohereLabs/include-lite-44	*	N	turkish_tests	INCLUDE Turkish
+CohereLabs/m-ArenaHard	*	N	turkish_tests	m-ArenaHard tr
+CohereLabs/m-ArenaHard-v2.0	*	N	turkish_tests	m-ArenaHard tr
+coltekin/offenseval2020_tr	*	Y	turkish_tests	OffensEval-TR 2020
+csebuetnlp/xlsum	*	N	turkish_tests	XL-Sum turkish
+davidstap/NTREX	*	N	turkish_tests	NTREX-128 tur
+Davlan/sib200	*	N	turkish_tests	SIB-200 tur
+DogukanUrker/HumanEvalPlus-TR	*	N	turkish_tests	HumanEval-TR / HumanEvalPlus-TR
+ecloudtech/TurkishMMLU-Kirlilik	*	N	survey	ecloudtech/TurkishMMLU-Kirlilik
+ecloudtech/TurkMorfBench	*	N	turkish_tests	TurkMorfBench
+emre/TARA_Turkish_LLM_Benchmark	*	N	turkish_tests	TARA
+emrecan/stsb-mt-turkish	*	N	turkish_tests	STSb-TR
+Emulated-Inc/multilingual-grade-school-math-training-pool	*	N	survey	Emulated-Inc/multilingual-grade-school-math-training-pool
+enes1863/turkish-foreigners-labor-law-benchmark	*	N	turkish_tests	Other legal sets
+eonurk/MMLU-TR-subset	*	N	turkish_tests	INSAIT MMLU-tr ; oriental-lab tr-mmlu ; eonurk subset
+erenextlabs/turkish-decision-benchmark	*	N	turkish_tests	Turkish decision benchmark
+facebook/belebele	*	N	turkish_tests,survey	facebook/belebele
+facebook/multiloko	*	N	turkish_tests	MultiLoKo Turkish
+facebook/xnli	*	N	turkish_tests	XNLI tr
+finansai/kap-turkish-financial-sentiment	*	N	turkish_tests	KAP financial sentiment
+firatmio/mbpp-tr	*	N	turkish_tests	MBPP-tr
+floatai/HumanEval-XL	*	N	turkish_tests	HumanEval-XL Turkish
+FurkyT/BBH_eval_TR	*	N	turkish_tests	BBH-tr
+FurkyT/gpqa_formatted_TR	*	N	turkish_tests	GPQA-tr
+GEM/wiki_lingua	*	N	turkish_tests	WikiLingua tr
+google/wmt24pp	*	N	turkish_tests,survey	google/wmt24pp
+google/xquad	*	N	turkish_tests,survey	XQuAD-tr
+gorkemergune/mihenk-benchmark	*	N	turkish_tests	mihenk benchmark
+halilneed/turkish-prompt-injection-benchmark	*	Y	turkish_tests	Turkish prompt-injection benchmarks
+halilneed/turkish-prompt-injection-false-alarm-benchmark	*	Y	turkish_tests	Turkish prompt-injection benchmarks
+Holmeister/TurkishMMLU	*	N	turkish_tests,survey	TurkishMMLU
+Holmeister/TurkishMMLU-2	*	N	turkish_tests,survey	TurkishMMLU
+INSAIT-Institute/mmlu_tr	*	N	turkish_tests	INSAIT MMLU-tr ; oriental-lab tr-mmlu ; eonurk subset
+INSAIT-Institute/winogrande_tr	*	N	turkish_tests	Winogrande-tr
+jafarisbarov/TUMLU-mini	*	N	turkish_tests	TUMLU-mini Turkish
+juletxara/turblimp	*	N	turkish_tests,survey	juletxara/turblimp
+jumelet/multiblimp	*	N	turkish_tests	MultiBLiMP tur
+Karayel-DDI/Turkce-hendrycks_competition_math	*	N	turkish_tests	Turkce MATH translations
+Karayel-DDI/Turkce_Lighteval_MATH-Hard	*	N	turkish_tests	Turkce MATH translations
+LawChatAI/turkish-legal-statutory-hallucination-benchmark	*	N	turkish_tests	Legal statutory hallucination
+malhajar/arc-tr	*	N	turkish_tests,survey	ARC-tr
+malhajar/arc-tr-v0.2	*	N	turkish_tests	ARC-tr v0.2
+malhajar/gsm1k-tr	*	N	turkish_tests	GSM8K-tr variants
+malhajar/gsm8k-tr	*	N	turkish_tests,survey	GSM8K-tr
+malhajar/gsm8k_tr-v0.2	*	N	turkish_tests	GSM8K-tr variants
+malhajar/hellaswag-tr	*	N	turkish_tests,survey	HellaSwag-tr
+malhajar/hellaswag_tr-v0.2	*	N	turkish_tests	HellaSwag-tr v0.2 / v1
+malhajar/mmlu-tr	*	N	turkish_tests	OpenLLMTurkishLeaderboard MMLU-tr v0.2 / v1
+malhajar/mmlu_tr-v0.2	*	N	turkish_tests	OpenLLMTurkishLeaderboard MMLU-tr v0.2 / v1
+malhajar/truthful_qa-tr-v0.2	*	N	turkish_tests	TruthfulQA-tr
+malhajar/truthfull_qa-tr	*	N	turkish_tests	TruthfulQA-tr
+malhajar/winogrande-tr	*	N	turkish_tests	Winogrande-tr
+malhajar/winogrande-tr-v0.2	*	N	turkish_tests	Winogrande-tr
+mcemilg/GECTurk-generation	*	N	turkish_tests	GECTurk
+mcemilg/IronyTR	*	N	turkish_tests	IronyTR
+mcemilg/news-cat	*	N	turkish_tests	News-Cat
+mcemilg/tquad	*	N	turkish_tests	TQuAD / TQuAD-2
+mcemilg/TrClaim19	*	N	turkish_tests	TrClaim19
+mcemilg/turkish-plu-goal-inference	*	N	turkish_tests	Turkish PLU (4 tasks)
+mcemilg/turkish-plu-next-event-prediction	*	N	turkish_tests	Turkish PLU (4 tasks)
+mcemilg/turkish-plu-step-inference	*	N	turkish_tests	Turkish PLU (4 tasks)
+mcemilg/turkish-plu-step-ordering	*	N	turkish_tests	Turkish PLU (4 tasks)
+mcemilg/x-fact	*	N	turkish_tests	X-FACT tr
+metunlp/birdturk	*	N	turkish_tests	BIRDTurk
+mhardalov/exams	*	N	turkish_tests	EXAMS Turkish
+mjalg/IFEval_tr	*	N	turkish_tests	Turkish IFEval variants
+mrlbenchmarks/global-piqa-nonparallel	*	N	turkish_tests,survey	Global PIQA
+mrlbenchmarks/global-piqa-parallel	*	N	turkish_tests	Global PIQA tur
+mvdelibas/tr-mevzuat-sc	*	N	turkish_tests	Other legal sets
+newmindai/EuroHPC-Legal	*	N	turkish_tests	Other legal sets
+newmindai/mecellem-legal-bench	*	N	turkish_tests,survey	newmindai/mecellem-legal-bench
+newmindai/mezura-eval-data	*	N	turkish_tests	Mezura eval data
+newmindai/nm-kvkk-pii-6K	*	N	survey	newmindai/nm-kvkk-pii-6K
+newmindai/RAGTruth-TR	*	N	turkish_tests	RAGTruth-TR
+nvidia/When2Call	test	N	survey	Test splits of added training sets: `nvidia/When2Call` `test` with the BFCL sets it is drawn from, the `pandakingpunc/megazeka-*-tr-steps` test splits
+OnerAYTAS/Turkish_prompt_injection_jailbreak_dataset	*	Y	turkish_tests	Turkish prompt-injection benchmarks
+openlanguagedata/flores_plus	*	N	turkish_tests,survey	FLORES+
+orhunc/Bias-Evaluation-Turkish	*	Y	turkish_tests	Bias-Evaluation-Turkish
+oriental-lab/tr-mmlu	*	N	turkish_tests	INSAIT MMLU-tr ; oriental-lab tr-mmlu ; eonurk subset
+realoleg/CrisisLineBench	*	N	survey	realoleg/CrisisLineBench
+reciTAL/mlsum	*	N	turkish_tests	MLSum tu
+sabdalja/HalluVerse-M3	*	N	turkish_tests	HalluVerse-M3 tr
+samliumay/turkish_cyber_security_controls_benchmark	*	N	turkish_tests	Small 2026 community benchmarks
+samliumay/turkish_political_position_benchmark	*	N	turkish_tests	Small 2026 community benchmarks
+seali/turkce-saglik-benchmark	*	N	turkish_tests	Health MCQ sets
+senemde/saglik-benchmark-coktan-secmeli	*	N	turkish_tests	Health MCQ sets
+sghosts/tubitak-olimpiyat-dataset	*	N	turkish_tests	TÜBİTAK science olympiad tr
+Toivo0/Turkce-istatistik-benchmark	*	N	turkish_tests	Small 2026 community benchmarks
+toksuite/toksuite_turkish	*	N	turkish_tests	TokSuite Turkish
+ToxicityPrompts/RTP-LX	*	Y	turkish_tests	RTP-LX TR
+tsarihan/THQuADv1	*	N	turkish_tests,survey	THQuAD
+turkhukuk/hukukbert-cloze-benchmark	*	N	turkish_tests	HukukBERT legal cloze
+turkish-nlp-suite/SentiTurca	*	N	turkish_tests	TrGLUE / SentiTurca
+turkish-nlp-suite/TrGLUE	*	N	turkish_tests	TrGLUE / SentiTurca
+ufakai/HakemBench	*	N	turkish_tests	HakemBench (own)
+umutcaned/turkreason	*	N	turkish_tests	TurkReason
+wmt/wmt16	*	N	turkish_tests	WMT16/17/18 tr-en
+wmt/wmt17	*	N	turkish_tests	WMT16/17/18 tr-en
+wmt/wmt18	*	N	turkish_tests	WMT16/17/18 tr-en
+WueNLP/belebele-fleurs	*	N	turkish_tests	Belebele-FLEURS tur
+Yigit-Karaman/GSM8K-TR-Gold	*	N	survey	Yigit-Karaman/GSM8K-TR-Gold
+yoitsmeyusuf/felsefe-benchmark-100	*	N	turkish_tests	Small 2026 community benchmarks
+ytu-ce-cosmos/aime24-tr	*	N	turkish_tests	AIME 24/25 tr
+ytu-ce-cosmos/aime25-tr	*	N	turkish_tests	AIME 24/25 tr
+ytu-ce-cosmos/gpqa-extended_tr	*	N	turkish_tests	GPQA-tr
+ytu-ce-cosmos/gsm8k_tr	*	N	turkish_tests,survey	GSM8K-tr
+ytu-ce-cosmos/guardrail-tr	test,validation	Y	turkish_tests	guardrail-tr
+ytu-ce-cosmos/tubitak-science-olympiad-tr	*	N	turkish_tests	TÜBİTAK science olympiad tr
+YusufSimsek/turkce-atasozleri-coktan-secmeli-benchmark	*	N	turkish_tests	Small 2026 community benchmarks
+url:github.com/KUIS-AI/cetvel	*	N	survey,turkish_tests	Cetvel tasks (components indexed by their hub rows)
+url:hf.co/spaces/TurkBench/TurkBench	*	N	survey,turkish_tests	TurkBench (items private; public source papers indexed when crawled)
+url:github.com/ArdaYueksel/TurkishMMLU	*	N	turkish_tests	TurkishMMLU subset file turkishmmlu_sub.json
+url:github.com/TQuad/turkish-nlp-qa-dataset	*	N	turkish_tests	TQuAD
+url:hf.co/collections/boun-tabilab/tabibench	*	N	turkish_tests	TabiBench (27 datasets, ids read on the day)
+pandakingpunc/megazeka-kesir-tr-steps	test*	N	survey	megazeka test splits (added training set)
+pandakingpunc/megazeka-denklem-tr-steps	test*	N	survey	megazeka test splits (added training set)
+Helsinki-NLP/tatoeba_mt	*	N	survey	Tatoeba Translation Challenge (card: evaluation and benchmarking only, read 2026-11-23)

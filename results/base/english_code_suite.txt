@@ -1,0 +1,38 @@
+model          mmlu   arc_acc  arc_norm      wino    hs_acc   hs_norm   he_plus  mbpp_plus  mbpp_base     gsm8k
+n              5700      1172      1172      1267     10042     10042       164        378        378      1319
+---------------------------------------------------------------------------------------------------------------
+qwen_base  56.5±1.3  44.5±2.8  46.0±2.8  66.4±2.6  49.2±1.0  66.0±0.9  29.3±6.9   43.4±5.0   51.3±5.0  64.8±2.6
+gold       54.3±1.3  42.2±2.8  45.4±2.8  63.0±2.7  45.5±1.0  60.7±1.0  17.1±5.7    4.0±2.0    5.0±2.2  51.5±2.7
+control    54.3±1.3  41.4±2.8  43.9±2.8  63.0±2.7  45.8±1.0  60.8±1.0  13.4±5.2   23.0±4.2   26.2±4.4  41.4±2.7
+
+accuracy or pass@1 in %, ± = 95% Wilson half-width. MMLU 5-shot (100 per subject, seed 0), ARC-Challenge 0-shot, WinoGrande 5-shot, HellaSwag 0-shot (norm = log-prob per byte), HumanEval+ and MBPP+ greedy pass@1 (mbpp_base = the original 3 asserts), GSM8K 4-shot greedy (flexible extract).
+gold_vs_control      mmlu       delta  +0.0  only_a  345  only_b  345  n  5700  McNemar p 1.0000
+gold_vs_control      arc_acc    delta  +0.8  only_a   43  only_b   34  n  1172  McNemar p 0.3620
+gold_vs_control      arc_norm   delta  +1.5  only_a   47  only_b   29  n  1172  McNemar p 0.0505
+gold_vs_control      wino       delta  +0.0  only_a   71  only_b   71  n  1267  McNemar p 1.0000
+gold_vs_control      hs_acc     delta  -0.3  only_a  124  only_b  157  n 10042  McNemar p 0.0561
+gold_vs_control      hs_norm    delta  -0.1  only_a  222  only_b  236  n 10042  McNemar p 0.5436
+gold_vs_control      he_plus    delta  +3.7  only_a    7  only_b    1  n   164  McNemar p 0.0703
+gold_vs_control      mbpp_plus  delta -19.0  only_a    4  only_b   76  n   378  McNemar p 0.0000
+gold_vs_control      mbpp_base  delta -21.2  only_a    4  only_b   84  n   378  McNemar p 0.0000
+gold_vs_control      gsm8k      delta +10.1  only_a  228  only_b   95  n  1319  McNemar p 0.0000
+gold_vs_qwen_base    mmlu       delta  -2.2  only_a  857  only_b  981  n  5700  McNemar p 0.0041
+gold_vs_qwen_base    arc_acc    delta  -2.4  only_a   70  only_b   98  n  1172  McNemar p 0.0369
+gold_vs_qwen_base    arc_norm   delta  -0.6  only_a   87  only_b   94  n  1172  McNemar p 0.6557
+gold_vs_qwen_base    wino       delta  -3.4  only_a  125  only_b  168  n  1267  McNemar p 0.0140
+gold_vs_qwen_base    hs_acc     delta  -3.7  only_a  167  only_b  537  n 10042  McNemar p 0.0000
+gold_vs_qwen_base    hs_norm    delta  -5.4  only_a  265  only_b  804  n 10042  McNemar p 0.0000
+gold_vs_qwen_base    he_plus    delta -12.2  only_a    4  only_b   24  n   164  McNemar p 0.0002
+gold_vs_qwen_base    mbpp_plus  delta -39.4  only_a    2  only_b  151  n   378  McNemar p 0.0000
+gold_vs_qwen_base    mbpp_base  delta -46.3  only_a    3  only_b  178  n   378  McNemar p 0.0000
+gold_vs_qwen_base    gsm8k      delta -13.3  only_a  100  only_b  276  n  1319  McNemar p 0.0000
+control_vs_qwen_base mmlu       delta  -2.2  only_a  923  only_b 1047  n  5700  McNemar p 0.0056
+control_vs_qwen_base arc_acc    delta  -3.2  only_a   73  only_b  110  n  1172  McNemar p 0.0076
+control_vs_qwen_base arc_norm   delta  -2.1  only_a   76  only_b  101  n  1172  McNemar p 0.0709
+control_vs_qwen_base wino       delta  -3.4  only_a  122  only_b  165  n  1267  McNemar p 0.0130
+control_vs_qwen_base hs_acc     delta  -3.4  only_a  184  only_b  521  n 10042  McNemar p 0.0000
+control_vs_qwen_base hs_norm    delta  -5.2  only_a  266  only_b  791  n 10042  McNemar p 0.0000
+control_vs_qwen_base he_plus    delta -15.9  only_a    1  only_b   27  n   164  McNemar p 0.0000
+control_vs_qwen_base mbpp_plus  delta -20.4  only_a   15  only_b   92  n   378  McNemar p 0.0000
+control_vs_qwen_base mbpp_base  delta -25.1  only_a   14  only_b  109  n   378  McNemar p 0.0000
+control_vs_qwen_base gsm8k      delta -23.4  only_a   65  only_b  374  n  1319  McNemar p 0.0000

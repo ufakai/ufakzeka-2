@@ -1,0 +1,119 @@
+{
+ "orig": {
+  "len_tokenizer": 248077,
+  "tr": {
+   "tokens": 608209,
+   "words": 262760,
+   "bytes": 2209810,
+   "tokens_per_word": 2.3146940173542396,
+   "bytes_per_token": 3.633306971781082,
+   "roundtrip_exact_docs": 600,
+   "docs": 600
+  },
+  "en": {
+   "tokens": 186846,
+   "words": 133598,
+   "bytes": 786710,
+   "tokens_per_word": 1.398568840850911,
+   "bytes_per_token": 4.210472795778341,
+   "roundtrip_exact_docs": 300,
+   "docs": 300
+  },
+  "math": {
+   "tokens": 308457,
+   "words": 148597,
+   "bytes": 957530,
+   "tokens_per_word": 2.075795608255887,
+   "bytes_per_token": 3.104257643691017,
+   "roundtrip_exact_docs": 300,
+   "docs": 300
+  },
+  "code": {
+   "tokens": 193179,
+   "words": 62389,
+   "bytes": 682580,
+   "tokens_per_word": 3.0963631409383066,
+   "bytes_per_token": 3.533406840288023,
+   "roundtrip_exact_docs": 300,
+   "docs": 300
+  }
+ },
+ "a": {
+  "len_tokenizer": 65536,
+  "tr": {
+   "tokens": 609456,
+   "words": 262760,
+   "bytes": 2209810,
+   "tokens_per_word": 2.319439792966966,
+   "bytes_per_token": 3.625872909611194,
+   "roundtrip_exact_docs": 600,
+   "docs": 600
+  },
+  "en": {
+   "tokens": 188534,
+   "words": 133598,
+   "bytes": 786710,
+   "tokens_per_word": 1.4112037605353374,
+   "bytes_per_token": 4.17277520235077,
+   "roundtrip_exact_docs": 300,
+   "docs": 300
+  },
+  "math": {
+   "tokens": 309200,
+   "words": 148597,
+   "bytes": 957530,
+   "tokens_per_word": 2.0807957092000513,
+   "bytes_per_token": 3.096798188874515,
+   "roundtrip_exact_docs": 300,
+   "docs": 300
+  },
+  "code": {
+   "tokens": 203665,
+   "words": 62389,
+   "bytes": 682580,
+   "tokens_per_word": 3.2644376412508613,
+   "bytes_per_token": 3.351484054697665,
+   "roundtrip_exact_docs": 300,
+   "docs": 300
+  }
+ },
+ "b": {
+  "len_tokenizer": 65536,
+  "tr": {
+   "tokens": 434166,
+   "words": 262760,
+   "bytes": 2209810,
+   "tokens_per_word": 1.6523291216319074,
+   "bytes_per_token": 5.089781327879198,
+   "roundtrip_exact_docs": 600,
+   "docs": 600
+  },
+  "en": {
+   "tokens": 192416,
+   "words": 133598,
+   "bytes": 786710,
+   "tokens_per_word": 1.4402610817527208,
+   "bytes_per_token": 4.088589306502578,
+   "roundtrip_exact_docs": 300,
+   "docs": 300
+  },
+  "math": {
+   "tokens": 308761,
+   "words": 148597,
+   "bytes": 957530,
+   "tokens_per_word": 2.0778414099880886,
+   "bytes_per_token": 3.10120125274889,
+   "roundtrip_exact_docs": 300,
+   "docs": 300
+  },
+  "code": {
+   "tokens": 209192,
+   "words": 62389,
+   "bytes": 682580,
+   "tokens_per_word": 3.3530269759092146,
+   "bytes_per_token": 3.262935485104593,
+   "roundtrip_exact_docs": 300,
+   "docs": 300
+  }
+ }
+}

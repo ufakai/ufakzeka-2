@@ -1,0 +1,147 @@
+{
+ "weights": {
+  "tr": 0.6,
+  "en": 0.2,
+  "math": 0.1,
+  "code": 0.1
+ },
+ "total": 65536,
+ "orig_regular": 248044,
+ "orig_merges": 247587,
+ "added_tokens": 33,
+ "added_list": [
+  "<|endoftext|>",
+  "<|im_start|>",
+  "<|im_end|>",
+  "<|object_ref_start|>",
+  "<|object_ref_end|>",
+  "<|box_start|>",
+  "<|box_end|>",
+  "<|quad_start|>",
+  "<|quad_end|>",
+  "<|vision_start|>",
+  "<|vision_end|>",
+  "<|vision_pad|>",
+  "<|image_pad|>",
+  "<|video_pad|>",
+  "<tool_call>",
+  "</tool_call>",
+  "<|fim_prefix|>",
+  "<|fim_middle|>",
+  "<|fim_suffix|>",
+  "<|fim_pad|>",
+  "<|repo_name|>",
+  "<|file_sep|>",
+  "<tool_response>",
+  "</tool_response>",
+  "<think>",
+  "</think>",
+  "<|audio_start|>",
+  "<|audio_end|>",
+  "<tts_pad>",
+  "<tts_text_bos>",
+  "<tts_text_eod>",
+  "<tts_text_bos_single>",
+  "<|audio_pad|>"
+ ],
+ "orig_unreachable_regular": 201,
+ "sample": {
+  "tr": {
+   "bytes": 314577551,
+   "tokens": 83503073,
+   "distinct_tokens": 72702
+  },
+  "en": {
+   "bytes": 157288239,
+   "tokens": 36989750,
+   "distinct_tokens": 97123
+  },
+  "math": {
+   "bytes": 83886678,
+   "tokens": 27092131,
+   "distinct_tokens": 49015
+  },
+  "code": {
+   "bytes": 83769653,
+   "tokens": 23402058,
+   "distinct_tokens": 105313
+  }
+ },
+ "a": {
+  "regular_kept": 65503,
+  "coverage_of_orig_tokens": {
+   "tr": 0.998698,
+   "en": 0.99234,
+   "math": 0.997629,
+   "code": 0.976062
+  },
+  "classes": {
+   "byte": 256,
+   "whitespace": 210,
+   "latin_word_piece": 62044,
+   "punct_symbol": 1922,
+   "partial_utf8": 213,
+   "other_script": 852,
+   "digits": 6
+  },
+  "min_score_kept": 0.0
+ },
+ "b": {
+  "regular_kept_old": 45503,
+  "coverage_of_orig_tokens": {
+   "tr": 0.996777,
+   "en": 0.972138,
+   "math": 0.991694,
+   "code": 0.951447
+  },
+  "classes": {
+   "byte": 256,
+   "whitespace": 156,
+   "latin_word_piece": 43360,
+   "punct_symbol": 1334,
+   "partial_utf8": 113,
+   "other_script": 278,
+   "digits": 6
+  },
+  "new_merges": 20000,
+  "skipped_pairs_already_in_vocab": 0,
+  "new_tokens_that_are_removed_original_tokens": 35,
+  "init": {
+   "copied_original_row": 35,
+   "mean_of_original_pieces": 19965,
+   "pieces_hist": {
+    "2": 13211,
+    "3": 5161,
+    "4": 1285,
+    "5": 260,
+    "7": 10,
+    "8": 2,
+    "6": 35,
+    "10": 1
+   }
+  }
+ },
+ "orig_embedding_rows": 248320,
+ "special_tokens_kept": {
+  "a": true,
+  "b": true
+ },
+ "validation": {
+  "a": {
+   "len": 65536,
+   "roundtrip_ok": 207,
+   "roundtrip_bad": 0,
+   "max_id": 65502,
+   "specials_ok": true,
+   "chat_template_ids_max": "input_ids"
+  },
+  "b": {
+   "len": 65536,
+   "roundtrip_ok": 207,
+   "roundtrip_bad": 0,
+   "max_id": 65488,
+   "specials_ok": true,
+   "chat_template_ids_max": "input_ids"
+  }
+ }
+}

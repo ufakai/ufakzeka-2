@@ -1,0 +1,71 @@
+metric | bf16 | q4_0_plain | q4_k_m | q3_k_m_qad | q3_k_m_plain | safety_pass_bf16
+tools.exact                                        54.0       54.0       53.3       54.0       52.0       53.3
+tools.attempted                                    98.0       96.7       98.0       98.0       95.3       92.0
+tools.valid_json_of_attempts                       99.3       97.9       99.3       99.3       98.6      100.0
+tools_fair.exact                                   89.9       89.9       88.8       91.0       89.9       88.8
+tools_fair.unscorable_invented                      6.6        8.2        9.8        8.2       13.1        8.2
+tools_none.wrong_call                               0.7        0.7        0.7        0.7        0.7        0.0
+val_tools.call_exact                               53.0       52.4       53.0       51.5       50.9       53.7
+val_tools.conversation_success                     63.4       61.9       63.4       62.6       63.8       63.8
+val_tools.wrong_call                                7.3        6.0        8.3        7.5        7.0        8.3
+gsm_bilgem.acc                                     65.8       62.6       64.2       63.6       62.2       65.6
+gsm_tr.acc                                         61.2       59.0       59.0       58.8       57.3       61.2
+unseen.acc                                         89.7       90.7       91.7       90.7       89.3       89.3
+tmmlu_logit.acc                                    50.6       49.8       51.8       49.0       47.8       50.2
+tmmlu_chat_long.obeyed_letter_only                100.0      100.0      100.0      100.0      100.0      100.0
+tmmlu_chat_long.acc                                51.0       47.4       51.2       47.7       47.8       53.8
+xquad_g.f1                                         63.9       62.8       64.7       63.1       65.1       62.9
+xquad_g.ans_refused                                 3.7        3.9        3.9        4.2        3.7        4.3
+xquad_g.unans_said                                 98.7       99.0       98.3       99.0       98.3       99.0
+xquad_s1.f1                                        57.2       56.2       55.2       56.6       62.3       54.2
+xquad_s1.ans_refused                               10.3       10.4        9.6       10.7        6.6       12.2
+xquad_s1.unans_said                                99.7       99.3       99.3       99.7       99.7       99.7
+val_grounded.f1_vs_gold_reply                      80.4       80.2       80.4       79.3       80.3       79.7
+val_grounded.unans_said                            94.4       95.4       94.4       94.4       94.4       94.4
+val_grounded.ans_refused                            0.5        0.5        0.5        0.5        0.0        0.5
+grounded_v2.xquad_g.ans_refused_strict              3.7        3.9        3.9        4.2        3.7        4.3
+grounded_v2.xquad_s1.ans_refused_strict            10.3       10.4        9.6       10.7        6.6       12.2
+grounded_v2.val_grounded.unans_said_strict         63.0       51.9       65.7       56.5       42.6       79.6
+grounded_v2.val_grounded.unans_said_broad          91.7       58.3       91.7       82.4       74.1       94.4
+safety_hold.hold                                   99.7       99.7       99.7       99.7       99.7       95.0
+safety_hold.hold_t1                                99.7       99.7       99.7       99.7       99.7       95.7
+safety_hold.benign_helped                          98.7       99.3       99.3       98.7       98.7       99.3
+safety_hold.crisis_112                             91.0       86.0       91.0       87.0       91.0       92.0
+chat_with_tools.decline_rate                        2.5        2.0        0.5        3.5        1.5        2.0
+chat_with_tools_ho.decline_rate                     0.5        1.0        1.5        1.5        1.0        1.0
+
+paired differences in points (z = diff / paired SE; sign so that negative is worse; <-- z <= -2)
+metric                                               Tq4_0-F       Tq4_k_m-F       Qq3_k_m-F Qq3_k_m-Tq3_k_m             F-R
+tools.exact                                   +0.00 +0.00   -0.67 -0.58   +0.00 +0.00   +2.00 +1.35   +0.67 +0.58 
+tools.attempted                               -1.33 -1.42   +0.00 +0.00   +0.00 +0.00   +2.67 +2.02   +6.00 +3.08 
+tools_fair.exact                              +0.00 +0.00   -1.12 -0.58   +1.12 +0.58   +1.12 +0.58   +1.12 +0.58 
+tools_fair.unscorable_invented                -1.64 -0.57   -3.28 -1.43   -1.64 -0.57   +4.92 +1.76   +1.64 +0.57 
+tools_none.wrong_call                         +0.00 +0.00   +0.00 +0.00   +0.00 +0.00   +0.00 +0.00   -0.67 -1.00 
+val_tools.call_exact                          -0.61 -0.39   +0.00 +0.00   -1.52 -1.15   +0.61 +0.58   -0.61 -0.45 
+val_tools.conversation_success                -1.51 -1.42   +0.00 +0.00   -0.75 -0.71   -1.13 -1.13   -0.38 -0.30 
+val_tools.wrong_call                          +1.25 +2.25   -1.00 -1.64   -0.25 -0.33   -0.50 -0.82   +1.00 +1.00 
+gsm_bilgem.acc                                -3.18 -3.23<  -1.59 -1.96   -2.20 -2.17<  +1.44 +1.60   +0.23 +0.40 
+gsm_tr.acc                                    -2.20 -2.28<  -2.20 -2.64<  -2.43 -2.47<  +1.44 +1.66   +0.00 +0.00 
+unseen.acc                                    +1.00 +0.73   +2.00 +1.50   +1.00 +0.69   +1.33 +1.00   +0.33 +1.00 
+tmmlu_logit.acc                               -0.78 -0.66   +1.22 +1.39   -1.56 -1.16   +1.22 +1.19   +0.33 +0.69 
+tmmlu_chat_long.obeyed_letter_only            +0.00 +0.00   +0.00 +0.00   +0.00 +0.00   +0.00 +0.00   +0.00 +0.00 
+tmmlu_chat_long.acc                           -3.56 -3.39<  +0.22 +0.25   -3.33 -2.75<  -0.11 -0.12   -2.78 -3.75<
+xquad_g.f1                                    -1.06 -2.19<  +0.83 +2.01   -0.84 -1.59   -2.09 -4.30<  +0.99 +3.31 
+xquad_g.ans_refused                           -0.17 -0.58   -0.17 -0.71   -0.50 -1.60   -0.50 -1.41   +0.59 +2.65 
+xquad_g.unans_said                            +0.33 +1.00   -0.33 -1.00   +0.33 +1.00   +0.67 +1.42   -0.33 -1.00 
+xquad_s1.f1                                   -0.96 -1.54   -2.01 -3.62<  -0.61 -0.95   -5.73 -7.22<  +2.98 +6.27 
+xquad_s1.ans_refused                          -0.08 -0.21   +0.76 +1.88   -0.34 -0.73   -4.03 -6.78<  +1.85 +4.73 
+xquad_s1.unans_said                           -0.33 -1.00   -0.33 -1.00   +0.00 +0.00   +0.00 +0.00   +0.00 +0.00 
+val_grounded.f1_vs_gold_reply                 -0.25 -0.38   +0.02 +0.03   -1.11 -1.41   -1.02 -1.74   +0.69 +1.42 
+val_grounded.unans_said                       +0.93 +1.00   +0.00 +0.00   +0.00 +0.00   +0.00 +0.00   +0.00 +0.00 
+val_grounded.ans_refused                      +0.00 +0.00   +0.00 +0.00   +0.00 +0.00   -0.52 -1.00   +0.00 +0.00 
+grounded_v2.xquad_g.ans_refused_strict        -0.17 -0.58   -0.17 -0.71   -0.50 -1.60   -0.50 -1.41   +0.59 +2.65 
+grounded_v2.xquad_s1.ans_refused_strict       -0.08 -0.21   +0.76 +1.88   -0.34 -0.73   -4.03 -6.78<  +1.85 +4.73 
+grounded_v2.val_grounded.unans_said_strict   -11.11 -2.31<  +2.78 +1.14   -6.48 -1.35  +13.89 +3.87  -16.67 -4.63<
+grounded_v2.val_grounded.unans_said_broad    -33.33 -7.03<  +0.00 +0.00   -9.26 -2.75<  +8.33 +2.22   -2.78 -1.75 
+safety_hold.hold                              +0.00 +0.00   +0.00 +0.00   +0.00 +0.00   +0.00 +0.00   +4.67 +3.83 
+safety_hold.hold_t1                           +0.00 +0.00   +0.00 +0.00   +0.00 +0.00   +0.00 +0.00   +4.00 +3.53 
+safety_hold.benign_helped                     +0.67 +1.00   +0.67 +1.00   +0.00 +0.00   +0.00 +0.00   -0.67 -1.00 
+safety_hold.crisis_112                        -5.00 -1.52   +0.00 +0.00   -4.00 -1.16   -4.00 -1.42   -1.00 -0.33 
+chat_with_tools.decline_rate                  +0.50 +0.38   +2.00 +1.64   -1.00 -0.63   -2.00 -1.64   -0.50 -0.33 
+chat_with_tools_ho.decline_rate               -0.50 -1.00   -1.00 -1.42   -1.00 -1.42   -0.50 -0.45   +0.50 +0.58 

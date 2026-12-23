@@ -1,0 +1,64 @@
+{
+ "mix/report": {
+  "tr_fw2": {
+   "domain": "tr",
+   "target_tokens": 24500000000,
+   "tokens": 24499999833,
+   "available_tokens": 27521021688,
+   "docs_available": 29567805,
+   "bytes_available": 139986596621,
+   "shards_available": 539,
+   "full_passes": 0,
+   "short_by": 167,
+   "share": 0.700000017548572
+  },
+  "tr_hplt": {
+   "domain": "tr",
+   "target_tokens": 0,
+   "tokens": 0,
+   "available_tokens": 19088418497,
+   "docs_available": 13480053,
+   "bytes_available": 99847504450,
+   "shards_available": 277,
+   "full_passes": 0,
+   "short_by": 0,
+   "share": 0.0
+  },
+  "en_fwedu": {
+   "domain": "en",
+   "target_tokens": 4200000000,
+   "tokens": 4199999628,
+   "available_tokens": 4663876681,
+   "docs_available": 4399000,
+   "bytes_available": 20820180991,
+   "shards_available": 553,
+   "full_passes": 0,
+   "short_by": 372,
+   "share": 0.11999999319771407
+  },
+  "math_finemath": {
+   "domain": "math",
+   "target_tokens": 3150000000,
+   "tokens": 3149999553,
+   "available_tokens": 3443438458,
+   "docs_available": 2198280,
+   "bytes_available": 11178575140,
+   "shards_available": 374,
+   "full_passes": 0,
+   "short_by": 447,
+   "share": 0.0899999900982854
+  },
+  "code_stack": {
+   "domain": "code",
+   "target_tokens": 3150000000,
+   "tokens": 3149999870,
+   "available_tokens": 3167794814,
+   "docs_available": 1406351,
+   "bytes_available": 11199704482,
+   "shards_available": 538,
+   "full_passes": 0,
+   "short_by": 130,
+   "share": 0.08999999915542854
+  }
+ }
+}

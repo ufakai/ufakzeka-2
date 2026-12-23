@@ -1,0 +1,96 @@
+HellaSwag-TR overlap with the ufakzeka-2 pretraining data (token space, project tokenizer)
+windows: 21 tokens ~ 13 words, 13 tokens ~ 8 words (measured 1.641 tokens per word on HellaSwag-TR)
+scanned: 2146 shards, 39.85B tokens; gaps: 0
+
+hellaswag: 1554 items, any hit 1042 (67.05%)
+  context 13-word hit: 777 (50.0%), rare-only 742
+  right answer 13w: 42.54% of items, 8w: 62.16%
+  wrong answers 13w: 0.04% of 4662 answers, 8w: 1.91%
+  bridge (context tail + ending) 13w: right 37.77% of items, any wrong 2.45%
+  rare windows only: right 8w 61.84%, wrong 8w per answer 1.84%
+  given a context hit (777 items): right 8w 92.15%, wrong 8w per answer 2.83%
+  [1mQA] 1080 items: ctx13 42.04%, right8 60.74%, wrong8 per answer 1.11%, bridge right 38.43%
+  [wikihow] 474 items: ctx13 68.14%, right8 65.4%, wrong8 per answer 3.73%, bridge right 36.29%
+  raw copies with the markers: 0 items
+  in gold:bi_top: ctx13 1, right13 0, right8 9, wrong13 0, wrong8 4, bridge_right 0, bridge_wrong 0
+  in gold:code_stack_top: ctx13 0, right13 0, right8 1, wrong13 0, wrong8 4, bridge_right 0, bridge_wrong 0
+  in gold:en_fwedu_top: ctx13 0, right13 0, right8 1, wrong13 0, wrong8 4, bridge_right 0, bridge_wrong 0
+  in gold:math_en_worked: ctx13 0, right13 0, right8 1, wrong13 0, wrong8 0, bridge_right 0, bridge_wrong 0
+  in gold:math_finemath_new: ctx13 0, right13 0, right8 2, wrong13 1, wrong8 5, bridge_right 0, bridge_wrong 0
+  in gold:math_finemath_unseen: ctx13 0, right13 1, right8 1, wrong13 1, wrong8 4, bridge_right 0, bridge_wrong 0
+  in gold:tr_fw2_unpacked: ctx13 33, right13 27, right8 55, wrong13 0, wrong8 4, bridge_right 35, bridge_wrong 0
+  in gold:tr_fw2_unseen: ctx13 167, right13 124, right8 233, wrong13 1, wrong8 15, bridge_right 136, bridge_wrong 4
+  in gold:tr_hplt_unseen: ctx13 26, right13 13, right8 47, wrong13 1, wrong8 7, bridge_right 19, bridge_wrong 1
+  in gold:tr_pdf_edu: ctx13 15, right13 5, right8 32, wrong13 1, wrong8 9, bridge_right 10, bridge_wrong 0
+  in gold:tr_t1s: ctx13 21, right13 4, right8 23, wrong13 1, wrong8 3, bridge_right 16, bridge_wrong 0
+  in gold:tr_worked_maths: ctx13 0, right13 0, right8 0, wrong13 0, wrong8 2, bridge_right 0, bridge_wrong 0
+  in p35:code_stack: ctx13 1, right13 0, right8 1, wrong13 0, wrong8 4, bridge_right 0, bridge_wrong 0
+  in p35:en_fwedu: ctx13 1, right13 1, right8 1, wrong13 1, wrong8 4, bridge_right 0, bridge_wrong 0
+  in p35:math_finemath: ctx13 1, right13 1, right8 9, wrong13 1, wrong8 6, bridge_right 0, bridge_wrong 0
+  in p35:tr_fw2: ctx13 751, right13 640, right8 928, wrong13 2, wrong8 57, bridge_right 561, bridge_wrong 38
+  clean subsets: clean 516, clean13 638, clean_right_ending 566
+
+arc: 1172 items, any hit 9 (0.77%)
+  question 13-word hit: 0 (0.0%), rare-only 0
+  right answer 13w: 0.0% of items, 8w: 0.0%
+  wrong answers 13w: 0.0% of 3515 answers, 8w: 0.0%
+  clean subsets: clean 1172, clean13 1172
+
+piqa: 1838 items, any hit 29 (1.58%)
+  question 13-word hit: 0 (0.0%), rare-only 0
+  right answer 13w: 0.11% of items, 8w: 1.52%
+  wrong answers 13w: 0.05% of 1838 answers, 8w: 1.09%
+  in gold:bi_top: ctx13 0, right13 0, right8 1, wrong13 0, wrong8 1, bridge_right 0, bridge_wrong 0
+  in gold:tr_fw2_unpacked: ctx13 0, right13 0, right8 3, wrong13 0, wrong8 2, bridge_right 0, bridge_wrong 0
+  in gold:tr_fw2_unseen: ctx13 0, right13 0, right8 7, wrong13 0, wrong8 6, bridge_right 0, bridge_wrong 0
+  in gold:tr_hplt_unseen: ctx13 0, right13 0, right8 5, wrong13 0, wrong8 3, bridge_right 0, bridge_wrong 0
+  in gold:tr_t1s: ctx13 0, right13 0, right8 3, wrong13 0, wrong8 1, bridge_right 0, bridge_wrong 0
+  in p35:tr_fw2: ctx13 0, right13 2, right8 27, wrong13 1, wrong8 20, bridge_right 0, bridge_wrong 0
+  clean subsets: clean 1810, clean13 1836
+
+gsm8k: 1319 items, any hit 334 (25.32%)
+  question 13-word hit: 1 (0.08%), rare-only 1
+  right answer 13w: 0.83% of items, 8w: 25.17%
+  wrong answers 13w: None% of 0 answers, 8w: None%
+  in gold:bi_top: ctx13 0, right13 0, right8 1, wrong13 0, wrong8 0, bridge_right 0, bridge_wrong 0
+  in gold:en_fwedu_top: ctx13 0, right13 0, right8 5, wrong13 0, wrong8 0, bridge_right 0, bridge_wrong 0
+  in gold:math_en_worked: ctx13 0, right13 0, right8 2, wrong13 0, wrong8 0, bridge_right 0, bridge_wrong 0
+  in gold:math_finemath_new: ctx13 0, right13 3, right8 167, wrong13 0, wrong8 0, bridge_right 0, bridge_wrong 0
+  in gold:math_finemath_unseen: ctx13 0, right13 0, right8 26, wrong13 0, wrong8 0, bridge_right 0, bridge_wrong 0
+  in gold:tr_fw2_unpacked: ctx13 0, right13 0, right8 1, wrong13 0, wrong8 0, bridge_right 0, bridge_wrong 0
+  in gold:tr_fw2_unseen: ctx13 0, right13 0, right8 6, wrong13 0, wrong8 0, bridge_right 0, bridge_wrong 0
+  in gold:tr_hplt_unseen: ctx13 0, right13 0, right8 1, wrong13 0, wrong8 0, bridge_right 0, bridge_wrong 0
+  in gold:tr_pdf_edu: ctx13 0, right13 0, right8 9, wrong13 0, wrong8 0, bridge_right 0, bridge_wrong 0
+  in gold:tr_t1s: ctx13 0, right13 0, right8 7, wrong13 0, wrong8 0, bridge_right 0, bridge_wrong 0
+  in gold:tr_worked_maths: ctx13 0, right13 0, right8 7, wrong13 0, wrong8 0, bridge_right 0, bridge_wrong 0
+  in p35:code_stack: ctx13 0, right13 1, right8 6, wrong13 0, wrong8 0, bridge_right 0, bridge_wrong 0
+  in p35:en_fwedu: ctx13 0, right13 0, right8 8, wrong13 0, wrong8 0, bridge_right 0, bridge_wrong 0
+  in p35:math_finemath: ctx13 1, right13 8, right8 210, wrong13 0, wrong8 0, bridge_right 0, bridge_wrong 0
+  in p35:tr_fw2: ctx13 0, right13 0, right8 25, wrong13 0, wrong8 0, bridge_right 0, bridge_wrong 0
+  clean subsets: clean 987, clean13 1308
+
+canary hits: hellaswag 0, arc 0, piqa 0, gsm8k 0
+gold hellaswag/text/0-shot acc: all 0.7169 (n 1554), clean 0.6919 (n 516), dirty 0.7293
+gold hellaswag/text/0-shot acc_norm: all 0.7677 (n 1554), clean 0.7442 (n 516), dirty 0.7794
+gold hellaswag/letter/0-shot acc: all 0.4498 (n 1554), clean 0.4477 (n 516), dirty 0.4509
+gold hellaswag/letter/0-shot acc_norm: all 0.4498 (n 1554), clean 0.4477 (n 516), dirty 0.4509
+gold hellaswag/text/5-shot acc: all 0.7256 (n 1549), clean 0.6965 (n 514), dirty 0.7401
+gold hellaswag/text/5-shot acc_norm: all 0.7708 (n 1549), clean 0.7549 (n 514), dirty 0.7787
+gold hellaswag/letter/5-shot acc: all 0.4442 (n 1549), clean 0.4339 (n 514), dirty 0.4493
+gold hellaswag/letter/5-shot acc_norm: all 0.4442 (n 1549), clean 0.4339 (n 514), dirty 0.4493
+control hellaswag/text/0-shot acc: all 0.7239 (n 1554), clean 0.688 (n 516), dirty 0.7418
+control hellaswag/text/0-shot acc_norm: all 0.7664 (n 1554), clean 0.7442 (n 516), dirty 0.7775
+control hellaswag/letter/0-shot acc: all 0.3655 (n 1554), clean 0.3508 (n 516), dirty 0.3728
+control hellaswag/letter/0-shot acc_norm: all 0.3655 (n 1554), clean 0.3508 (n 516), dirty 0.3728
+control hellaswag/text/5-shot acc: all 0.7353 (n 1549), clean 0.6984 (n 514), dirty 0.7536
+control hellaswag/text/5-shot acc_norm: all 0.7663 (n 1549), clean 0.7471 (n 514), dirty 0.7758
+control hellaswag/letter/5-shot acc: all 0.4551 (n 1549), clean 0.4514 (n 514), dirty 0.457
+control hellaswag/letter/5-shot acc_norm: all 0.4551 (n 1549), clean 0.4514 (n 514), dirty 0.457
+qwen_base hellaswag/text/0-shot acc: all 0.3951 (n 1554), clean 0.4225 (n 516), dirty 0.3815
+qwen_base hellaswag/text/0-shot acc_norm: all 0.4453 (n 1554), clean 0.4477 (n 516), dirty 0.4441
+qwen_base hellaswag/letter/0-shot acc: all 0.5264 (n 1554), clean 0.5 (n 516), dirty 0.5395
+qwen_base hellaswag/letter/0-shot acc_norm: all 0.5264 (n 1554), clean 0.5 (n 516), dirty 0.5395
+qwen_base hellaswag/text/5-shot acc: all 0.3783 (n 1549), clean 0.4008 (n 514), dirty 0.3671
+qwen_base hellaswag/text/5-shot acc_norm: all 0.4429 (n 1549), clean 0.43 (n 514), dirty 0.4493
+qwen_base hellaswag/letter/5-shot acc: all 0.5752 (n 1549), clean 0.5778 (n 514), dirty 0.5739
+qwen_base hellaswag/letter/5-shot acc_norm: all 0.5752 (n 1549), clean 0.5778 (n 514), dirty 0.5739

@@ -1,0 +1,87 @@
+{#- ufakzeka-2 chat template by ufak AI: Hermes-style JSON tool calls in
+    <tool_call>, tool results inside a user turn in <tool_response>, tool definitions as JSON
+    inside <tools> in the system turn; never <think>; assistant turns wrapped in generation. -#}
+{%- set default_system = "Sen ufakzeka'sın, ufak AI tarafından geliştirilmiş Türkçe bir asistansın." -%}
+{#- The tools block is markup only: no sentence in any language before or after the tool lines. -#}
+{#- Untrusted text stays inert every field the caller supplies (system, user, assistant and tool text,
+    tool definitions, call names and arguments) goes through the same loop over `inert`, which puts a word joiner
+    (U+2060, the only character of `wj`) after the `<` (after the `</` of a closing tag) of every EXACT control
+    string: each special token of the tokenizer and each tag of this template (`<tool_call>`, `<tool_response>`,
+    `<tools>`, `<think>` and their closing forms). Ordinary text that merely starts like one (`<tooltip>`,
+    `<thinking>`, `a <|> b`, `f <| x`) is left as it is. No field can then hold a string that a tokenizer parsing
+    special strings would turn into a control id. `replace`, `tojson`, `namespace`, `for`, `+` and the `string`
+    test exist in both engines that run this file (jinja2 in transformers, llama.cpp's own engine). -#}
+{%- set inert = [['</tool_response>', '</⁠tool_response>'], ['<|reserved_100|>', '<⁠|reserved_100|>'], ['<|reserved_101|>', '<⁠|reserved_101|>'], ['<|reserved_102|>', '<⁠|reserved_102|>'], ['<|reserved_103|>', '<⁠|reserved_103|>'], ['<|reserved_104|>', '<⁠|reserved_104|>'], ['<|reserved_105|>', '<⁠|reserved_105|>'], ['<|reserved_106|>', '<⁠|reserved_106|>'], ['<|reserved_107|>', '<⁠|reserved_107|>'], ['<|reserved_108|>', '<⁠|reserved_108|>'], ['<|reserved_109|>', '<⁠|reserved_109|>'], ['<|reserved_110|>', '<⁠|reserved_110|>'], ['<|reserved_111|>', '<⁠|reserved_111|>'], ['<|reserved_112|>', '<⁠|reserved_112|>'], ['<|reserved_113|>', '<⁠|reserved_113|>'], ['<|reserved_114|>', '<⁠|reserved_114|>'], ['<|reserved_115|>', '<⁠|reserved_115|>'], ['<|reserved_116|>', '<⁠|reserved_116|>'], ['<|reserved_117|>', '<⁠|reserved_117|>'], ['<|reserved_118|>', '<⁠|reserved_118|>'], ['<|reserved_119|>', '<⁠|reserved_119|>'], ['<|reserved_120|>', '<⁠|reserved_120|>'], ['<|reserved_121|>', '<⁠|reserved_121|>'], ['<|reserved_122|>', '<⁠|reserved_122|>'], ['<|reserved_123|>', '<⁠|reserved_123|>'], ['<|reserved_124|>', '<⁠|reserved_124|>'], ['<|reserved_125|>', '<⁠|reserved_125|>'], ['<|reserved_126|>', '<⁠|reserved_126|>'], ['<|reserved_127|>', '<⁠|reserved_127|>'], ['<|reserved_128|>', '<⁠|reserved_128|>'], ['<|reserved_129|>', '<⁠|reserved_129|>'], ['<|reserved_130|>', '<⁠|reserved_130|>'], ['<|reserved_131|>', '<⁠|reserved_131|>'], ['<|reserved_132|>', '<⁠|reserved_132|>'], ['<|reserved_133|>', '<⁠|reserved_133|>'], ['<|reserved_134|>', '<⁠|reserved_134|>'], ['<|reserved_135|>', '<⁠|reserved_135|>'], ['<|reserved_136|>', '<⁠|reserved_136|>'], ['<|reserved_137|>', '<⁠|reserved_137|>'], ['<|reserved_138|>', '<⁠|reserved_138|>'], ['<|reserved_139|>', '<⁠|reserved_139|>'], ['<|reserved_140|>', '<⁠|reserved_140|>'], ['<|reserved_141|>', '<⁠|reserved_141|>'], ['<|reserved_142|>', '<⁠|reserved_142|>'], ['<|reserved_143|>', '<⁠|reserved_143|>'], ['<|reserved_144|>', '<⁠|reserved_144|>'], ['<|reserved_145|>', '<⁠|reserved_145|>'], ['<|reserved_146|>', '<⁠|reserved_146|>'], ['<|reserved_147|>', '<⁠|reserved_147|>'], ['<|reserved_148|>', '<⁠|reserved_148|>'], ['<|reserved_149|>', '<⁠|reserved_149|>'], ['<|reserved_150|>', '<⁠|reserved_150|>'], ['<|reserved_151|>', '<⁠|reserved_151|>'], ['<|reserved_152|>', '<⁠|reserved_152|>'], ['<|reserved_153|>', '<⁠|reserved_153|>'], ['<|reserved_154|>', '<⁠|reserved_154|>'], ['<|reserved_155|>', '<⁠|reserved_155|>'], ['<|reserved_156|>', '<⁠|reserved_156|>'], ['<|reserved_157|>', '<⁠|reserved_157|>'], ['<|reserved_158|>', '<⁠|reserved_158|>'], ['<|reserved_159|>', '<⁠|reserved_159|>'], ['<|reserved_160|>', '<⁠|reserved_160|>'], ['<|reserved_161|>', '<⁠|reserved_161|>'], ['<|reserved_162|>', '<⁠|reserved_162|>'], ['<|reserved_163|>', '<⁠|reserved_163|>'], ['<|reserved_164|>', '<⁠|reserved_164|>'], ['<|reserved_165|>', '<⁠|reserved_165|>'], ['<|reserved_166|>', '<⁠|reserved_166|>'], ['<|reserved_167|>', '<⁠|reserved_167|>'], ['<|reserved_168|>', '<⁠|reserved_168|>'], ['<|reserved_169|>', '<⁠|reserved_169|>'], ['<|reserved_170|>', '<⁠|reserved_170|>'], ['<|reserved_171|>', '<⁠|reserved_171|>'], ['<|reserved_172|>', '<⁠|reserved_172|>'], ['<|reserved_173|>', '<⁠|reserved_173|>'], ['<|reserved_174|>', '<⁠|reserved_174|>'], ['<|reserved_175|>', '<⁠|reserved_175|>'], ['<|reserved_176|>', '<⁠|reserved_176|>'], ['<|reserved_177|>', '<⁠|reserved_177|>'], ['<|reserved_178|>', '<⁠|reserved_178|>'], ['<|reserved_179|>', '<⁠|reserved_179|>'], ['<|reserved_180|>', '<⁠|reserved_180|>'], ['<|reserved_181|>', '<⁠|reserved_181|>'], ['<|reserved_182|>', '<⁠|reserved_182|>'], ['<|reserved_183|>', '<⁠|reserved_183|>'], ['<|reserved_184|>', '<⁠|reserved_184|>'], ['<|reserved_185|>', '<⁠|reserved_185|>'], ['<|reserved_186|>', '<⁠|reserved_186|>'], ['<|reserved_187|>', '<⁠|reserved_187|>'], ['<|reserved_188|>', '<⁠|reserved_188|>'], ['<|reserved_189|>', '<⁠|reserved_189|>'], ['<|reserved_190|>', '<⁠|reserved_190|>'], ['<|reserved_191|>', '<⁠|reserved_191|>'], ['<|reserved_192|>', '<⁠|reserved_192|>'], ['<|reserved_193|>', '<⁠|reserved_193|>'], ['<|reserved_194|>', '<⁠|reserved_194|>'], ['<|reserved_195|>', '<⁠|reserved_195|>'], ['<|reserved_196|>', '<⁠|reserved_196|>'], ['<|reserved_197|>', '<⁠|reserved_197|>'], ['<|reserved_198|>', '<⁠|reserved_198|>'], ['<|reserved_199|>', '<⁠|reserved_199|>'], ['<|reserved_200|>', '<⁠|reserved_200|>'], ['<|reserved_201|>', '<⁠|reserved_201|>'], ['<|reserved_202|>', '<⁠|reserved_202|>'], ['<|reserved_203|>', '<⁠|reserved_203|>'], ['<|reserved_204|>', '<⁠|reserved_204|>'], ['<|reserved_205|>', '<⁠|reserved_205|>'], ['<|reserved_206|>', '<⁠|reserved_206|>'], ['<|reserved_207|>', '<⁠|reserved_207|>'], ['<|reserved_208|>', '<⁠|reserved_208|>'], ['<|reserved_209|>', '<⁠|reserved_209|>'], ['<|reserved_210|>', '<⁠|reserved_210|>'], ['<|reserved_211|>', '<⁠|reserved_211|>'], ['<|reserved_212|>', '<⁠|reserved_212|>'], ['<|reserved_213|>', '<⁠|reserved_213|>'], ['<|reserved_214|>', '<⁠|reserved_214|>'], ['<|reserved_215|>', '<⁠|reserved_215|>'], ['<|reserved_216|>', '<⁠|reserved_216|>'], ['<|reserved_217|>', '<⁠|reserved_217|>'], ['<|reserved_218|>', '<⁠|reserved_218|>'], ['<|reserved_219|>', '<⁠|reserved_219|>'], ['<|reserved_220|>', '<⁠|reserved_220|>'], ['<|reserved_221|>', '<⁠|reserved_221|>'], ['<|reserved_222|>', '<⁠|reserved_222|>'], ['<|reserved_223|>', '<⁠|reserved_223|>'], ['<|reserved_224|>', '<⁠|reserved_224|>'], ['<|reserved_225|>', '<⁠|reserved_225|>'], ['<|reserved_226|>', '<⁠|reserved_226|>'], ['<|reserved_227|>', '<⁠|reserved_227|>'], ['<|reserved_228|>', '<⁠|reserved_228|>'], ['<|reserved_229|>', '<⁠|reserved_229|>'], ['<|reserved_230|>', '<⁠|reserved_230|>'], ['<|reserved_231|>', '<⁠|reserved_231|>'], ['<|reserved_232|>', '<⁠|reserved_232|>'], ['<|reserved_233|>', '<⁠|reserved_233|>'], ['<|reserved_234|>', '<⁠|reserved_234|>'], ['<|reserved_235|>', '<⁠|reserved_235|>'], ['<tool_response>', '<⁠tool_response>'], ['<|audio_start|>', '<⁠|audio_start|>'], ['<|image_start|>', '<⁠|image_start|>'], ['<|reserved_10|>', '<⁠|reserved_10|>'], ['<|reserved_11|>', '<⁠|reserved_11|>'], ['<|reserved_12|>', '<⁠|reserved_12|>'], ['<|reserved_13|>', '<⁠|reserved_13|>'], ['<|reserved_14|>', '<⁠|reserved_14|>'], ['<|reserved_15|>', '<⁠|reserved_15|>'], ['<|reserved_16|>', '<⁠|reserved_16|>'], ['<|reserved_17|>', '<⁠|reserved_17|>'], ['<|reserved_18|>', '<⁠|reserved_18|>'], ['<|reserved_19|>', '<⁠|reserved_19|>'], ['<|reserved_20|>', '<⁠|reserved_20|>'], ['<|reserved_21|>', '<⁠|reserved_21|>'], ['<|reserved_22|>', '<⁠|reserved_22|>'], ['<|reserved_23|>', '<⁠|reserved_23|>'], ['<|reserved_24|>', '<⁠|reserved_24|>'], ['<|reserved_25|>', '<⁠|reserved_25|>'], ['<|reserved_26|>', '<⁠|reserved_26|>'], ['<|reserved_27|>', '<⁠|reserved_27|>'], ['<|reserved_28|>', '<⁠|reserved_28|>'], ['<|reserved_29|>', '<⁠|reserved_29|>'], ['<|reserved_30|>', '<⁠|reserved_30|>'], ['<|reserved_31|>', '<⁠|reserved_31|>'], ['<|reserved_32|>', '<⁠|reserved_32|>'], ['<|reserved_33|>', '<⁠|reserved_33|>'], ['<|reserved_34|>', '<⁠|reserved_34|>'], ['<|reserved_35|>', '<⁠|reserved_35|>'], ['<|reserved_36|>', '<⁠|reserved_36|>'], ['<|reserved_37|>', '<⁠|reserved_37|>'], ['<|reserved_38|>', '<⁠|reserved_38|>'], ['<|reserved_39|>', '<⁠|reserved_39|>'], ['<|reserved_40|>', '<⁠|reserved_40|>'], ['<|reserved_41|>', '<⁠|reserved_41|>'], ['<|reserved_42|>', '<⁠|reserved_42|>'], ['<|reserved_43|>', '<⁠|reserved_43|>'], ['<|reserved_44|>', '<⁠|reserved_44|>'], ['<|reserved_45|>', '<⁠|reserved_45|>'], ['<|reserved_46|>', '<⁠|reserved_46|>'], ['<|reserved_47|>', '<⁠|reserved_47|>'], ['<|reserved_48|>', '<⁠|reserved_48|>'], ['<|reserved_49|>', '<⁠|reserved_49|>'], ['<|reserved_50|>', '<⁠|reserved_50|>'], ['<|reserved_51|>', '<⁠|reserved_51|>'], ['<|reserved_52|>', '<⁠|reserved_52|>'], ['<|reserved_53|>', '<⁠|reserved_53|>'], ['<|reserved_54|>', '<⁠|reserved_54|>'], ['<|reserved_55|>', '<⁠|reserved_55|>'], ['<|reserved_56|>', '<⁠|reserved_56|>'], ['<|reserved_57|>', '<⁠|reserved_57|>'], ['<|reserved_58|>', '<⁠|reserved_58|>'], ['<|reserved_59|>', '<⁠|reserved_59|>'], ['<|reserved_60|>', '<⁠|reserved_60|>'], ['<|reserved_61|>', '<⁠|reserved_61|>'], ['<|reserved_62|>', '<⁠|reserved_62|>'], ['<|reserved_63|>', '<⁠|reserved_63|>'], ['<|reserved_64|>', '<⁠|reserved_64|>'], ['<|reserved_65|>', '<⁠|reserved_65|>'], ['<|reserved_66|>', '<⁠|reserved_66|>'], ['<|reserved_67|>', '<⁠|reserved_67|>'], ['<|reserved_68|>', '<⁠|reserved_68|>'], ['<|reserved_69|>', '<⁠|reserved_69|>'], ['<|reserved_70|>', '<⁠|reserved_70|>'], ['<|reserved_71|>', '<⁠|reserved_71|>'], ['<|reserved_72|>', '<⁠|reserved_72|>'], ['<|reserved_73|>', '<⁠|reserved_73|>'], ['<|reserved_74|>', '<⁠|reserved_74|>'], ['<|reserved_75|>', '<⁠|reserved_75|>'], ['<|reserved_76|>', '<⁠|reserved_76|>'], ['<|reserved_77|>', '<⁠|reserved_77|>'], ['<|reserved_78|>', '<⁠|reserved_78|>'], ['<|reserved_79|>', '<⁠|reserved_79|>'], ['<|reserved_80|>', '<⁠|reserved_80|>'], ['<|reserved_81|>', '<⁠|reserved_81|>'], ['<|reserved_82|>', '<⁠|reserved_82|>'], ['<|reserved_83|>', '<⁠|reserved_83|>'], ['<|reserved_84|>', '<⁠|reserved_84|>'], ['<|reserved_85|>', '<⁠|reserved_85|>'], ['<|reserved_86|>', '<⁠|reserved_86|>'], ['<|reserved_87|>', '<⁠|reserved_87|>'], ['<|reserved_88|>', '<⁠|reserved_88|>'], ['<|reserved_89|>', '<⁠|reserved_89|>'], ['<|reserved_90|>', '<⁠|reserved_90|>'], ['<|reserved_91|>', '<⁠|reserved_91|>'], ['<|reserved_92|>', '<⁠|reserved_92|>'], ['<|reserved_93|>', '<⁠|reserved_93|>'], ['<|reserved_94|>', '<⁠|reserved_94|>'], ['<|reserved_95|>', '<⁠|reserved_95|>'], ['<|reserved_96|>', '<⁠|reserved_96|>'], ['<|reserved_97|>', '<⁠|reserved_97|>'], ['<|reserved_98|>', '<⁠|reserved_98|>'], ['<|reserved_99|>', '<⁠|reserved_99|>'], ['<|fim_middle|>', '<⁠|fim_middle|>'], ['<|fim_prefix|>', '<⁠|fim_prefix|>'], ['<|fim_suffix|>', '<⁠|fim_suffix|>'], ['<|reserved_0|>', '<⁠|reserved_0|>'], ['<|reserved_1|>', '<⁠|reserved_1|>'], ['<|reserved_2|>', '<⁠|reserved_2|>'], ['<|reserved_3|>', '<⁠|reserved_3|>'], ['<|reserved_4|>', '<⁠|reserved_4|>'], ['<|reserved_5|>', '<⁠|reserved_5|>'], ['<|reserved_6|>', '<⁠|reserved_6|>'], ['<|reserved_7|>', '<⁠|reserved_7|>'], ['<|reserved_8|>', '<⁠|reserved_8|>'], ['<|reserved_9|>', '<⁠|reserved_9|>'], ['<|audio_end|>', '<⁠|audio_end|>'], ['<|endoftext|>', '<⁠|endoftext|>'], ['<|image_end|>', '<⁠|image_end|>'], ['<|repo_name|>', '<⁠|repo_name|>'], ['</tool_call>', '</⁠tool_call>'], ['<|file_sep|>', '<⁠|file_sep|>'], ['<|im_start|>', '<⁠|im_start|>'], ['<tool_call>', '<⁠tool_call>'], ['<|fim_pad|>', '<⁠|fim_pad|>'], ['<|im_end|>', '<⁠|im_end|>'], ['</think>', '</⁠think>'], ['</tools>', '</⁠tools>'], ['<think>', '<⁠think>'], ['<tools>', '<⁠tools>'], ['<|pad|>', '<⁠|pad|>']] -%}
+{%- set ns = namespace(t='') -%}
+{%- set wj = '⁠' -%}
+{%- if messages and messages[0]['role'] == 'system' -%}
+{%- set system_text = messages[0]['content'] if messages[0]['content'] else '' -%}
+{%- set loop_messages = messages[1:] -%}
+{%- else -%}
+{%- set system_text = default_system -%}
+{%- set loop_messages = messages -%}
+{%- endif -%}
+{%- set ns.t = system_text -%}{%- for p in inert -%}{%- set ns.t = ns.t | replace(p[0], p[1]) -%}{%- endfor -%}
+{{- '<|im_start|>system\n' + ns.t -}}
+{%- if tools -%}
+{{- '\n\n<tools>' -}}
+{%- for tool in tools -%}
+{%- set fn = tool['function'] if tool['function'] is defined else tool -%}
+{%- set fn_description = fn['description'] if fn['description'] is defined else '' -%}
+{%- set fn_parameters = fn['parameters'] if fn['parameters'] is defined else {'type': 'object', 'properties': {}} -%}
+{%- set ns.t = {'type': 'function', 'function': {'name': fn['name'], 'description': fn_description, 'parameters': fn_parameters}} | tojson -%}{%- for p in inert -%}{%- set ns.t = ns.t | replace(p[0], p[1]) -%}{%- endfor -%}
+{{- '\n' + ns.t -}}
+{%- endfor -%}
+{{- '\n</tools>' -}}
+{%- endif -%}
+{{- '<|im_end|>\n' -}}
+{%- for message in loop_messages -%}
+{%- if message['role'] == 'user' -%}
+{%- set ns.t = (message['content'] if message['content'] else '') -%}{%- for p in inert -%}{%- set ns.t = ns.t | replace(p[0], p[1]) -%}{%- endfor -%}
+{{- '<|im_start|>user\n' + ns.t + '<|im_end|>\n' -}}
+{%- elif message['role'] == 'assistant' -%}
+{{- '<|im_start|>assistant\n' -}}
+{%- generation -%}
+{%- if message['content'] -%}
+{%- set ns.t = message['content'] -%}{%- for p in inert -%}{%- set ns.t = ns.t | replace(p[0], p[1]) -%}{%- endfor -%}
+{{- ns.t -}}
+{%- endif -%}
+{%- if message['tool_calls'] -%}
+{%- for tool_call in message['tool_calls'] -%}
+{%- if tool_call['function'] is defined -%}
+{%- set tool_call = tool_call['function'] -%}
+{%- endif -%}
+{%- if message['content'] or not loop.first -%}
+{{- '\n' -}}
+{%- endif -%}
+{%- set ns.t = tool_call['name'] | tojson -%}{%- for p in inert -%}{%- set ns.t = ns.t | replace(p[0], p[1]) -%}{%- endfor -%}
+{{- '<tool_call>\n{"name": ' + ns.t + ', "arguments": ' -}}
+{%- if tool_call['arguments'] is string -%}
+{%- set ns.t = tool_call['arguments'] -%}{%- for p in inert -%}{%- set ns.t = ns.t | replace(p[0], p[1]) -%}{%- endfor -%}
+{{- ns.t -}}
+{%- else -%}
+{%- set ns.t = tool_call['arguments'] | tojson -%}{%- for p in inert -%}{%- set ns.t = ns.t | replace(p[0], p[1]) -%}{%- endfor -%}
+{{- ns.t -}}
+{%- endif -%}
+{{- '}\n</tool_call>' -}}
+{%- endfor -%}
+{%- endif -%}
+{{- '<|im_end|>' -}}
+{%- endgeneration -%}
+{{- '\n' -}}
+{%- elif message['role'] == 'tool' -%}
+{%- if loop.first or loop_messages[loop.index0 - 1]['role'] != 'tool' -%}
+{{- '<|im_start|>user' -}}
+{%- endif -%}
+{%- set ns.t = (message['content'] if message['content'] else '') -%}{%- for p in inert -%}{%- set ns.t = ns.t | replace(p[0], p[1]) -%}{%- endfor -%}
+{{- '\n<tool_response>\n' + ns.t + '\n</tool_response>' -}}
+{%- if loop.last or loop_messages[loop.index0 + 1]['role'] != 'tool' -%}
+{{- '<|im_end|>\n' -}}
+{%- endif -%}
+{%- elif message['role'] == 'system' -%}
+{{- raise_exception('a system message is allowed only first') -}}
+{%- endif -%}
+{%- endfor -%}
+{%- if add_generation_prompt -%}
+{{- '<|im_start|>assistant\n' -}}
+{%- endif -%}

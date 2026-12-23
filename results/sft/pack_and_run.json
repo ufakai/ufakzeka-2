@@ -1,0 +1,143 @@
+{
+ "preflight.json/checks/structure": {
+  "train": {
+   "examples": 665331,
+   "families": {
+    "maths": {
+     "examples": 226888,
+     "tokens": 40039735,
+     "loss_tokens": 18737699
+    },
+    "grounded": {
+     "examples": 90079,
+     "tokens": 24016131,
+     "loss_tokens": 1424134
+    },
+    "code": {
+     "examples": 28237,
+     "tokens": 14015584,
+     "loss_tokens": 6212677
+    },
+    "honesty": {
+     "examples": 11650,
+     "tokens": 3209205,
+     "loss_tokens": 374369
+    },
+    "structured": {
+     "examples": 36764,
+     "tokens": 10007719,
+     "loss_tokens": 3279007
+    },
+    "spoken": {
+     "examples": 46409,
+     "tokens": 4439418,
+     "loss_tokens": 546315
+    },
+    "chat": {
+     "examples": 120219,
+     "tokens": 46058456,
+     "loss_tokens": 23128181
+    },
+    "replay": {
+     "examples": 20643,
+     "tokens": 18937869,
+     "loss_tokens": 18917226
+    },
+    "tools": {
+     "examples": 30809,
+     "tokens": 23823846,
+     "loss_tokens": 4241715
+    },
+    "safety": {
+     "examples": 30591,
+     "tokens": 10012203,
+     "loss_tokens": 4244630
+    },
+    "english": {
+     "examples": 14982,
+     "tokens": 12015536,
+     "loss_tokens": 8937740
+    },
+    "identity": {
+     "examples": 8060,
+     "tokens": 1690694,
+     "loss_tokens": 218311
+    }
+   },
+   "meta_n_loss_mismatch": 0,
+   "zero_loss_examples": 0,
+   "max_len": 4095
+  },
+  "val": {
+   "examples": 2213,
+   "families": {
+    "maths": {
+     "examples": 682,
+     "tokens": 120603,
+     "loss_tokens": 56657
+    },
+    "spoken": {
+     "examples": 139,
+     "tokens": 13161,
+     "loss_tokens": 1595
+    },
+    "safety": {
+     "examples": 92,
+     "tokens": 28424,
+     "loss_tokens": 12213
+    },
+    "tools": {
+     "examples": 265,
+     "tokens": 279650,
+     "loss_tokens": 78684
+    },
+    "grounded": {
+     "examples": 297,
+     "tokens": 80776,
+     "loss_tokens": 4576
+    },
+    "chat": {
+     "examples": 361,
+     "tokens": 129516,
+     "loss_tokens": 61661
+    },
+    "honesty": {
+     "examples": 35,
+     "tokens": 9505,
+     "loss_tokens": 1111
+    },
+    "english": {
+     "examples": 45,
+     "tokens": 33196,
+     "loss_tokens": 25896
+    },
+    "replay": {
+     "examples": 62,
+     "tokens": 63290,
+     "loss_tokens": 63228
+    },
+    "identity": {
+     "examples": 40,
+     "tokens": 6802,
+     "loss_tokens": 1076
+    },
+    "code": {
+     "examples": 85,
+     "tokens": 41238,
+     "loss_tokens": 18175
+    },
+    "structured": {
+     "examples": 110,
+     "tokens": 32461,
+     "loss_tokens": 10019
+    }
+   },
+   "meta_n_loss_mismatch": 0,
+   "zero_loss_examples": 0,
+   "max_len": 4080
+  }
+ },
+ "heartbeat.json/step": 4054,
+ "heartbeat.json/total_steps": 4054,
+ "heartbeat.json/tokens": 416532792
+}
