@@ -9,7 +9,8 @@ under the Apache License 2.0 on Hugging Face in three repositories:
 [ufakai/ufakzeka-2-GGUF](https://huggingface.co/ufakai/ufakzeka-2-GGUF) (Q4_K_M and Q3_K_M files for llama.cpp) and
 [ufakai/ufakzeka-2-base](https://huggingface.co/ufakai/ufakzeka-2-base) (the checkpoint after continued pretraining,
 from which every post-training stage started). The model cards there give the measured results, the targets the
-model met and missed, and the training data source by source. The write-up is at
+model met and missed, and the training data source by source. The paper is at
+https://arxiv.org/abs/2612.39131, the write-up at
 https://ufakai.com/research/ufakzeka-2, the model's page with the docs at https://ufakzeka.com/en/ufakzeka-2, and the
 model runs in your browser, on your own device, at https://sohbet.ufakzeka.com/en.
 
@@ -136,10 +137,13 @@ credits each dataset as its licence requires; none of the training data is in th
 
 ```bibtex
 @misc{teke2026ufakzeka2,
-  title  = {ufakzeka-2: Building and Evaluating a 1.5B-Parameter {Turkish}-First Language Model},
-  author = {Teke, Sait Furkan},
-  year   = {2026},
-  url    = {https://ufakai.com/research/ufakzeka-2}
+  title         = {ufakzeka-2: Building and Evaluating a 1.5B-Parameter {Turkish}-First Language Model},
+  author        = {Teke, Sait Furkan},
+  year          = {2026},
+  eprint        = {2612.39131},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2612.39131}
 }
 
 @misc{ufakzeka2model2026,
